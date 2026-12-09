@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Tanuj Pandey — Graphic &amp; Visual Designer</title>
+<meta name="claude:search" content="A bold, colourful portfolio website for a designer, showing visual design, campaign and UI/UX projects in a filterable bento grid. Visitors browse work cards that link to the full case studies. Bold type, lime and pink accents, moving marquees.">
+<meta name="description" content="Tanuj Pandey: graphic and visual designer from India. Ideation, visualisation, art direction and UI/UX.">
+<meta property="og:title" content="Tanuj Pandey — Designer">
+<meta property="og:description" content="Graphic and visual design: ideation, visualisation, art direction and UI/UX.">
+<meta property="og:image" content="img/covers/259649431.webp">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%23c6ff3d'/><text x='50' y='70' font-size='60' text-anchor='middle' font-family='Arial Black' fill='%23111'>T</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0e0e10; --paper:#f4f1ea; --lime:#c6ff3d; --pink:#ff5fa2; --violet:#7b5cff; --orange:#ff7a1a; --sky:#5ad1ff;
+  --r:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{background:var(--paper);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;overflow-x:hidden;cursor:none}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--lime);color:var(--ink)}
+/* grain */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* cursor */
+.cursor{position:fixed;top:0;left:0;width:18px;height:18px;border-radius:50%;background:var(--ink);pointer-events:none;z-index:1003;
+  transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s;mix-blend-mode:difference;filter:invert(1)}
+.cursor.big{width:90px;height:90px;background:var(--ink)}
+.cursor span{position:absolute;inset:0;display:grid;place-items:center;font:700 12px "Unbounded";color:#fff;opacity:0;transition:opacity .2s}
+.cursor.big span{opacity:1}
+@media (hover:none){body{cursor:auto}.cursor{display:none}}
+
+/* nav */
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:6px;padding:6px;
+  background:rgba(14,14,16,.88);backdrop-filter:blur(12px);border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+nav a{color:#fff;padding:10px 18px;border-radius:999px;font-weight:500;font-size:14px;transition:background .2s,color .2s}
+nav a:hover{background:var(--lime);color:var(--ink)}
+nav a.logo{background:var(--lime);color:var(--ink);font-family:Unbounded;font-weight:900}
+
+/* hero */
+.hero{min-height:100vh;padding:120px 5vw 40px;position:relative;display:flex;flex-direction:column;justify-content:center}
+.status{display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;width:max-content;box-shadow:4px 4px 0 var(--ink)}
+.status i{width:10px;height:10px;border-radius:50%;background:#1fd655;box-shadow:0 0 0 0 #1fd65588;animation:ping 1.6s infinite}
+@keyframes ping{to{box-shadow:0 0 0 12px #1fd65500}}
+.hero .lead{margin-top:0}
+h1{font-family:Unbounded;font-weight:900;font-size:clamp(56px,13vw,220px);line-height:.86;letter-spacing:-.04em;margin:28px 0 20px}
+h1 .line{display:block;overflow:hidden}
+h1 .line span{display:inline-block;transform:translateY(110%);animation:rise .9s cubic-bezier(.2,.9,.2,1) forwards}
+h1 .line:nth-child(2) span{animation-delay:.12s}
+@keyframes rise{to{transform:none}}
+h1 .outline{-webkit-text-stroke:3px var(--ink);color:transparent}
+h1 .hl{background:var(--lime);padding:0 .12em;border-radius:.18em;display:inline-block;transform:rotate(-2deg)}
+.hero p.lead{font-size:clamp(18px,2vw,26px);max-width:640px;line-height:1.35}
+.hero p.lead b{background:linear-gradient(transparent 60%,var(--pink) 60%)}
+.sticker{position:absolute;font-family:Unbounded;font-weight:900;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);user-select:none}
+.s1{right:7vw;top:22vh;background:var(--pink);padding:16px 22px;border-radius:999px;transform:rotate(12deg);animation:bob 4s ease-in-out infinite}
+.s2{right:20vw;bottom:14vh;background:var(--sky);width:130px;height:130px;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:13px;line-height:1.1;animation:spin 14s linear infinite}
+.s3{right:4vw;bottom:30vh;background:var(--orange);padding:12px 18px;border-radius:14px;transform:rotate(-8deg);animation:bob 5s ease-in-out infinite reverse;font-size:28px}
+@keyframes bob{50%{translate:0 -14px}}
+@keyframes spin{to{rotate:360deg}}
+@media (max-width:800px){.s2,.s3{display:none}.s1{top:auto;bottom:6vh;right:5vw;font-size:14px}}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font-weight:700;border:2px solid var(--ink);transition:transform .2s, box-shadow .2s;box-shadow:4px 4px 0 var(--ink)}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--ink)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.lime{background:var(--lime)}
+
+/* marquee */
+.marquee{background:var(--ink);color:var(--lime);overflow:hidden;white-space:nowrap;padding:22px 0;transform:rotate(-2deg);margin:40px -2vw;border-block:3px solid var(--ink)}
+.marquee.alt{background:var(--violet);color:#fff;transform:rotate(1.5deg);margin-top:-30px}
+.track{display:inline-flex;animation:mq 28s linear infinite;font-family:Unbounded;font-weight:900;font-size:clamp(24px,4vw,48px)}
+.marquee.alt .track{animation-direction:reverse}
+.track span{padding:0 28px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* section */
+section{padding:100px 5vw}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+h2{font-family:Unbounded;font-weight:900;font-size:clamp(40px,7vw,104px);letter-spacing:-.04em;line-height:.9}
+h2 sup{font-size:.3em;vertical-align:top;background:var(--pink);color:#fff;padding:4px 10px;border-radius:999px;margin-left:8px;letter-spacing:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{-webkit-appearance:none;appearance:none;color:var(--ink);border:2px solid var(--ink);background:#fff;padding:10px 18px;border-radius:999px;font-weight:700;cursor:none;font-family:inherit;font-size:15px;transition:all .2s}
+.chip:hover{transform:rotate(-3deg)}
+.chip.on{background:var(--ink);color:var(--lime)}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{position:relative;display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;border:2px solid var(--ink);background:#fff;
+  transition:transform .35s cubic-bezier(.2,.9,.2,1),box-shadow .35s;opacity:0;translate:0 40px}
+.card.in{opacity:1;translate:0 0;transition:transform .35s cubic-bezier(.2,.9,.2,1),box-shadow .35s,opacity .7s,translate .7s}
+.card.hide{display:none}
+.card.wide{grid-column:span 2}
+.card:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--ink)}
+.card .pic{position:relative;height:clamp(240px,24vw,340px);overflow:hidden;background:#e9e5dc;border-bottom:2px solid var(--ink)}
+.card .pic picture{display:block;width:100%;height:100%}.card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.9,.2,1)}
+.card:hover .pic img{transform:scale(1.06)}
+.card .meta{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-family:Unbounded;font-size:clamp(17px,1.4vw,21px);line-height:1.15}
+.card p{font-size:14.5px;line-height:1.45;opacity:.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .go{margin-top:auto;padding-top:6px;font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.card .go i{font-style:normal;width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;transition:background .2s,transform .3s}
+.card:hover .go i{background:var(--lime);transform:rotate(-45deg)}
+.tag{position:absolute;top:14px;left:14px;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;border:2px solid var(--ink);z-index:2}
+.t-jewel{background:var(--pink);color:#fff}.t-ux{background:var(--lime)}.t-fashion{background:var(--orange)}.t-brand{background:var(--sky)}
+.award{position:absolute;top:12px;right:12px;z-index:2;background:#ffd84d;border:2px solid var(--ink);border-radius:50%;width:52px;height:52px;display:grid;place-items:center;font-size:22px;animation:spin 10s linear infinite}
+.ph{display:none}
+.card.noimg .pic{background:linear-gradient(135deg,var(--a,#c6ff3d),var(--b,#7b5cff))}
+.card.noimg .ph{display:grid;place-items:center;position:absolute;inset:0;padding:24px;text-align:center;font-family:Unbounded;font-weight:900;font-size:clamp(22px,2.4vw,34px);line-height:1;letter-spacing:-.03em}
+.card[data-c=jewel]{--a:#ff5fa2;--b:#ffd84d}.card[data-c=ux]{--a:#c6ff3d;--b:#5ad1ff}.card[data-c=fashion]{--a:#ff7a1a;--b:#ff5fa2}.card[data-c=brand]{--a:#5ad1ff;--b:#7b5cff}
+@media (max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.bento{grid-template-columns:1fr}.card.wide{grid-column:auto}.card .pic{height:260px}}
+.wrap{max-width:1360px;margin:0 auto}
+/* about bento */
+.about{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.tile{border:2px solid var(--ink);border-radius:var(--r);padding:28px;position:relative;overflow:hidden}
+.tile h4{font-family:Unbounded;font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;opacity:.7}
+.tile.big{grid-column:span 4;background:var(--ink);color:#fff}
+.tile.big p{font-size:clamp(20px,2.4vw,32px);line-height:1.25}
+.tile.big p em{font-style:normal;color:var(--lime)}
+.tile.stat{grid-column:span 2;background:var(--lime);display:flex;flex-direction:column;justify-content:space-between}
+.tile.stat .n{font-family:Unbounded;font-weight:900;font-size:clamp(64px,8vw,120px);line-height:1}
+.tile.skills{grid-column:span 3;background:#fff}
+.tile.tools{grid-column:span 3;background:var(--violet);color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{border:2px solid currentColor;padding:8px 14px;border-radius:999px;font-weight:500;transition:transform .2s}
+.pills span:hover{transform:rotate(-4deg) scale(1.05)}
+.tile.tools .pills span{border-color:#fff}
+.tile.wins{grid-column:span 2;background:var(--pink);color:#fff}
+.tile.wins li{list-style:none;margin:10px 0;font-weight:500}
+.tile.loc{grid-column:span 2;background:var(--sky)}
+.tile.loc .n{font-family:Unbounded;font-weight:900;font-size:44px}
+.tile.vibe{grid-column:span 4;background:var(--orange);display:grid;place-items:center;text-align:center}
+.tile.vibe .emo{font-size:72px;animation:bob 3s ease-in-out infinite}
+@media (max-width:900px){.about{grid-template-columns:1fr 1fr}.tile.big,.tile.skills,.tile.tools{grid-column:span 2}.tile.stat,.tile.wins,.tile.loc,.tile.vibe{grid-column:span 1}}
+@media (max-width:560px){.about>*{grid-column:span 2 !important}}
+
+/* contact */
+.contact{background:var(--ink);color:#fff;border-radius:48px 48px 0 0;padding:120px 5vw 40px;text-align:center;position:relative;overflow:hidden}
+.contact h2{font-size:clamp(48px,11vw,180px)}
+.contact h2 .lime{color:var(--lime)}
+.contact p{opacity:.8;margin:20px auto 40px;max-width:520px;font-size:18px}
+.contact .btn{border-color:#fff;box-shadow:4px 4px 0 var(--lime)}
+.contact .btn:hover{box-shadow:7px 7px 0 var(--lime)}
+.contact .btn.ghost{background:transparent;color:#fff}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;pointer-events:none}
+.b1{width:380px;height:380px;background:var(--violet);top:-80px;left:-80px;animation:bob 8s ease-in-out infinite}
+.b2{width:320px;height:320px;background:var(--pink);bottom:-60px;right:-40px;animation:bob 7s ease-in-out infinite reverse}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:100px;padding-top:24px;border-top:1px solid #ffffff22;font-size:14px;opacity:.7;position:relative}
+
+#case{padding:110px 5vw 60px;max-width:1240px;margin:0 auto}
+.case-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.case-top .tag{position:static}
+.case-title{font-size:clamp(40px,7vw,104px);margin:28px 0 24px;text-wrap:balance;line-height:.92}
+.case-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:44px}
+.case-head .case-intro{margin:0 0 24px}
+@media (max-width:860px){.case-head{grid-template-columns:1fr;gap:0}.case-head .case-intro{margin-bottom:36px}}
+.case-intro{max-width:760px;font-size:clamp(17px,1.6vw,21px);line-height:1.55;margin-bottom:48px}
+.case-intro p+p{margin-top:16px}
+.case-media{display:flex;flex-direction:column;gap:0;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;background:#fff}
+.case-media img{width:100%;height:auto}
+.vid{position:relative;aspect-ratio:16/9;background:#111}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.next{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:40px;padding:32px;border:2px solid var(--ink);border-radius:var(--r);background:var(--lime);box-shadow:6px 6px 0 var(--ink);transition:transform .2s}
+.next:hover{transform:translate(-3px,-3px)}
+.next span{font-weight:700}.next b{font-family:Unbounded;font-size:clamp(20px,3vw,36px)}
+
+.cp-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin:8px 0 40px}
+.cp-hero .case-title{margin:24px 0 18px}
+.cp-line{font-size:clamp(22px,2.6vw,34px);line-height:1.2;font-weight:500;max-width:22ch}
+.cp-tags{margin-top:16px;font-weight:700;opacity:.65}
+figure{margin:0}
+.cp-feature{border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:8px 8px 0 var(--ink);transform:rotate(1.5deg)}
+.cp-feature img,.cp-grid img{width:100%;aspect-ratio:1;object-fit:cover}
+figcaption{padding:14px 16px;font-size:15px;line-height:1.35;border-top:2px solid var(--ink);background:#fff}
+figcaption b{font-family:Unbounded;font-size:12px;background:var(--lime);border:2px solid var(--ink);border-radius:999px;padding:3px 8px;margin-right:6px}
+.cp-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;margin-bottom:40px;background:#fff}
+.cp-facts div{padding:18px 20px;border-right:2px solid var(--ink);font-weight:700}
+.cp-facts div:last-child{border-right:0}
+.cp-facts span{display:block;font-size:12px;font-weight:500;opacity:.6;margin-bottom:4px}
+.cp-h{font-size:clamp(30px,4.5vw,60px);margin:56px 0 24px}
+.cp-row{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:56px 0 24px}.cp-row .cp-h{margin:0}
+.cp-nav{display:flex;gap:10px}
+.cp-nav button{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:#fff;font:700 20px Unbounded;box-shadow:3px 3px 0 var(--ink);transition:background .2s,transform .2s;color:var(--ink)}
+.cp-nav button:hover{background:var(--lime);transform:translate(-2px,-2px)}
+.cp-grid{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 24px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:var(--ink) transparent;-webkit-overflow-scrolling:touch}
+.cp-grid:focus-visible{outline:3px solid var(--violet);outline-offset:4px;border-radius:12px}
+.cp-grid figure{flex:0 0 clamp(260px,30vw,400px);min-width:0;scroll-snap-align:start}
+.cp-grid figure{border:2px solid var(--ink);border-radius:20px;overflow:hidden;transition:transform .25s,box-shadow .25s;background:#fff}
+.cp-grid figure:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.cp-pal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;height:180px}
+.cp-pal div{display:flex;align-items:flex-end;padding:12px}
+.cp-pal span{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 8px;font-size:12px;font-weight:700}
+.lb{position:fixed;inset:0;z-index:1001;background:rgba(14,14,16,.92);display:flex;align-items:center;justify-content:center;padding:20px}
+.lb[hidden]{display:none}
+.lb figure{max-width:min(88vw,82vh);width:100%;border-radius:20px;overflow:hidden;cursor:default}
+.lb img{width:100%;display:block}
+.lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:var(--lime);font:700 22px Unbounded}
+.lb-x{top:16px;right:16px}.lb-p{left:16px;top:50%;translate:0 -50%}.lb-n{right:16px;top:50%;translate:0 -50%}
+@media (max-width:860px){.cp-hero{grid-template-columns:1fr}.cp-feature{transform:none;box-shadow:5px 5px 0 var(--ink)}.cp-facts{grid-template-columns:1fr 1fr}.cp-facts div:nth-child(2){border-right:0}.cp-facts div:nth-child(-n+2){border-bottom:2px solid var(--ink)}.cp-grid{gap:12px}.cp-grid figure{flex-basis:78vw}.cp-nav button{width:44px;height:44px}.cp-pal{grid-template-columns:repeat(3,1fr);height:auto}.cp-pal div{height:90px}}
+@media (max-width:480px){#case{padding:96px 16px 40px}figcaption{font-size:13px;padding:10px 12px}.lb button{width:44px;height:44px;font-size:18px}.lb-p,.lb-n{top:auto;bottom:24px;translate:none}}
+@media (hover:none){body{cursor:auto}}
+
+#videos{background:var(--ink);color:#fff;border-radius:48px;margin:0 2vw}
+#videos h2 sup{background:var(--lime);color:var(--ink)}
+#videos .cp-nav button{border-color:#fff;box-shadow:3px 3px 0 var(--lime)}
+.v-intro{max-width:640px;font-size:18px;line-height:1.5;opacity:.8;margin:-16px 0 32px}
+.vrow{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 6px 26px;margin:0 -6px;scrollbar-width:thin;scrollbar-color:var(--lime) transparent}
+.vrow:focus-visible{outline:3px solid var(--lime);outline-offset:4px;border-radius:12px}
+.vcard{flex:0 0 clamp(210px,20vw,270px);min-width:0;scroll-snap-align:start;background:none;border:0;padding:0;color:#fff;text-align:left;font:inherit}
+.vcard .vthumb{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:2px solid #fff;background:#222;transition:transform .3s,box-shadow .3s}
+.vcard:hover .vthumb,.vcard:focus-visible .vthumb{transform:translate(-4px,-4px) rotate(-1deg);box-shadow:6px 6px 0 var(--lime)}
+.vcard img,.vcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vcard video{opacity:0;transition:opacity .3s}.vcard.playing video{opacity:1}
+.vplay{position:absolute;left:50%;top:50%;translate:-50% -50%;width:58px;height:58px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-size:20px;border:2px solid var(--ink);transition:opacity .3s,scale .3s}
+.vcard.playing .vplay{opacity:0;scale:.6}
+.vnum{position:absolute;top:12px;left:12px;font:700 11px Unbounded;background:#fff;color:var(--ink);border-radius:999px;padding:5px 9px}
+.vcard h3{font-family:Unbounded;font-size:15px;line-height:1.2;margin:14px 2px 4px}
+.vcard span.vk{font-size:13px;opacity:.65;margin-left:2px}
+.vlb video{max-height:86vh;max-width:min(92vw,48.4vh);width:auto;border-radius:20px;border:2px solid #fff;background:#000;display:block}
+@media (max-width:620px){#videos{border-radius:28px;margin:0 8px}.vcard{flex-basis:62vw}}
+
+.bb-ai{display:inline-block;margin-top:20px;background:var(--violet);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px}
+.bb-idea{margin:20px 0 10px;padding:clamp(24px,4vw,48px);background:var(--ink);color:#fff;border-radius:var(--r)}
+.bb-quote{font-family:Unbounded;font-weight:700;font-size:clamp(22px,3vw,40px);line-height:1.15;letter-spacing:-.02em;max-width:26ch}
+.bb-quote em{font-style:normal;color:var(--lime)}
+.bb-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px;opacity:.85;line-height:1.6}
+.hs{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 24px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
+.hs figure{flex:0 0 auto;min-width:0;scroll-snap-align:start;border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff}
+.hs img{display:block;width:100%;height:auto}
+.bb-wide figure{width:min(82vw,900px)}
+.bb-rings figure{width:clamp(220px,22vw,300px)}
+.bb-more figure{width:clamp(240px,26vw,340px)}
+.bb-more img{aspect-ratio:3/4;object-fit:cover}
+.bb-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.bb-step figure{border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff;margin-bottom:14px}
+.bb-step figure img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.bb-step figcaption{display:none}
+.bb-n{font-family:Unbounded;font-weight:900;font-size:34px;color:var(--pink)}
+.bb-step h3{font-family:Unbounded;font-size:20px;margin:4px 0 6px}
+.bb-step p{line-height:1.5;opacity:.8}
+#case .cp-pal:has(div:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}
+@media (max-width:860px){.bb-cols{grid-template-columns:1fr}.bb-flow{grid-template-columns:1fr}.bb-step{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start}.bb-step figure{margin:0}.bb-wide figure{width:86vw}.bb-rings figure{width:62vw}.bb-more figure{width:66vw}}
+
+.ar-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ar-card{border:2px solid var(--ink);border-radius:20px;padding:22px;background:#fff}
+.ar-card b{font-family:Unbounded;font-size:28px;color:var(--violet)}
+.ar-card p,.ar-card li{line-height:1.5}
+.ar-card h3,.ar-persona h3{font-family:Unbounded;font-size:18px;margin-bottom:12px}
+.ar-card ul,.ar-persona ul{padding-left:18px;display:grid;gap:6px}
+.ar-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.ar-step{background:var(--ink);color:#fff;border-radius:20px;padding:22px}
+.ar-step span{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--lime);color:var(--ink);font:900 16px Unbounded}
+.ar-step h3{font-family:Unbounded;margin:14px 0 8px}.ar-step p{opacity:.8;line-height:1.5}
+.ar-wide{border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:#000;margin-top:22px}
+.ar-wide img{width:100%;display:block}.ar-wide figcaption{background:#fff}
+.ar-two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ar-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ar-card .pills span{border-color:var(--ink)}
+.ar-persona{border:2px solid var(--ink);border-radius:20px;padding:20px;background:#fff}
+.ar-persona figure{border-radius:14px;overflow:hidden;margin-bottom:16px;background:#000}.ar-persona figure img{width:100%;display:block}.ar-persona figcaption{display:none}
+.ar-meta{display:inline-block;background:var(--sky);border:2px solid var(--ink);border-radius:999px;padding:3px 10px;font-weight:700;font-size:13px;margin-bottom:10px}
+.ar-gp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}.ar-gp h4{font-family:Unbounded;font-size:13px;margin-bottom:8px}
+.ar-pov{margin:48px 0 0;background:var(--violet);color:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:clamp(22px,4vw,44px);box-shadow:8px 8px 0 var(--ink)}
+.ar-pov span{font:700 13px Unbounded;background:var(--lime);color:var(--ink);padding:5px 12px;border-radius:999px}
+.ar-pov p{font-size:clamp(20px,2.4vw,30px);line-height:1.3;margin-top:16px;font-weight:500}
+.ar-hmw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ar-hmw div{background:linear-gradient(135deg,#5ad1ff,#7b5cff);color:#fff;border:2px solid var(--ink);border-radius:20px;padding:20px}
+.ar-hmw b{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--ink);font:900 14px Unbounded;margin-bottom:10px}
+.ar-hmw p{font-weight:500;line-height:1.4}
+.ar-quad{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ar-quad div{border:2px solid var(--ink);border-radius:20px;padding:22px}
+.ar-quad h3{font-family:Unbounded;font-size:17px;margin-bottom:10px}.ar-quad p{line-height:1.55}
+.ar-quad .q0{background:var(--lime)}.ar-quad .q1{background:#ffd84d}.ar-quad .q2{background:#fff}.ar-quad .q3{background:#e9e5dc}
+.ar-hs figure{width:min(84vw,860px);background:#000}
+.ar-screens figure{width:clamp(200px,20vw,260px);background:#111}
+.ar-screens img{width:100%;height:auto}
+.ar-hero img{aspect-ratio:auto!important}
+@media (max-width:860px){.ar-cards,.ar-steps{grid-template-columns:1fr 1fr}.ar-two,.ar-three,.ar-hmw,.ar-quad{grid-template-columns:1fr}.ar-screens figure{width:56vw}}
+@media (max-width:480px){.ar-cards,.ar-steps,.ar-gp{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}.card{opacity:1;translate:none}h1 .line span{transform:none}}
+
+.sec-intro{max-width:620px;font-size:18px;line-height:1.55;opacity:.75;margin:-14px 0 34px}
+.vsec{margin-top:44px}.vsec+.vsec{margin-top:64px;padding-top:44px;border-top:1px solid rgba(255,255,255,.18)}
+.v-k{font:700 11px Unbounded;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.v-h{font-family:Unbounded;font-size:clamp(22px,2.6vw,32px);margin:8px 0 6px}
+.v-sub{opacity:.7;margin:0 0 18px;max-width:520px}
+.st-ch{margin-top:72px}
+.st-head{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:end;margin-bottom:22px}
+.st-head .cp-h{margin:0 0 8px}.st-head p{margin:0;max-width:640px;line-height:1.55;opacity:.8}
+.st-n{font:700 clamp(28px,4vw,52px)/1 Unbounded;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.ar-card .st-n{font-size:22px;display:block;margin-bottom:10px}
+.st-dots{display:flex;gap:6px;margin-top:12px}.st-dots i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ink)}
+.st-row figure{width:clamp(240px,30vw,400px)}.st-tall figure{width:clamp(220px,24vw,320px)}.st-ui figure{width:clamp(280px,40vw,560px);background:#fff}
+.st-row img{width:100%;height:auto;display:block}
+.st-lead{max-width:640px;line-height:1.55;opacity:.8;margin:-6px 0 22px}
+.st-two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px;align-items:start}
+.st-two figure{background:#fff}.st-two img{width:100%;height:auto;display:block}
+.st-flow .st-clip{max-height:620px;overflow:hidden;position:relative}
+.st-flow .st-clip:after{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(transparent,#fff)}
+.st-feats{grid-template-columns:repeat(5,1fr)}
+@media (max-width:860px){.st-head{grid-template-columns:auto 1fr}.st-head .cp-nav{grid-column:1/-1}.st-two{grid-template-columns:1fr}.st-feats{grid-template-columns:1fr 1fr}.st-row figure{width:72vw}.st-ui figure{width:84vw}}
+#prog{position:fixed;left:0;top:0;height:4px;width:100%;background:var(--lime);transform-origin:0 50%;transform:scaleX(0);z-index:1002;pointer-events:none}
+img{transition:opacity .5s ease}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.32s}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.hero-tag{font-family:Unbounded;font-weight:800;font-size:clamp(18px,2.1vw,32px);line-height:1.25;letter-spacing:-.02em;margin:10px 0 22px;max-width:30em;animation:hn .8s .3s cubic-bezier(.2,.8,.2,1) both}.hero-tag>span{display:table;margin-bottom:2px}.hero-tag .o{-webkit-text-stroke:1.2px var(--ink);color:transparent}.hero-tag .hl{background:var(--lime);padding:0 .2em;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}@media (max-width:620px){.hero-tag .o{-webkit-text-stroke:0;color:var(--ink)}}
+.hero-name{display:inline-flex;align-items:center;gap:12px;font-family:Unbounded;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;font-size:clamp(22px,3vw,44px);margin:0 0 18px;animation:hn .8s cubic-bezier(.2,.8,.2,1) both}@keyframes hn{from{opacity:0;transform:translateY(12px)}}.hero-name .dot{width:.5em;height:.5em;border-radius:50%;background:var(--lime);border:2px solid var(--ink);flex:none}
+h1.hero-h{font-size:clamp(28px,4.8vw,80px);line-height:1.02;letter-spacing:-.035em}
+h1.hero-h .line:nth-child(3) span{animation-delay:.24s}
+h1.hero-h .outline{-webkit-text-stroke:2px var(--ink)}
+.groups{display:grid;gap:14px}
+.grp h5{font:700 12px/1.2 Unbounded;margin:0 0 8px;letter-spacing:.02em}
+.grp .pills span{padding:6px 12px;font-size:14px}
+.tile .t-desc{margin:0 0 14px;line-height:1.5;opacity:.9}
+.tile.big p+p{margin-top:12px}
+.tile.wins li{display:flex;flex-wrap:wrap;gap:2px 8px}.tile.wins li span{flex-basis:100%;padding-left:18px;opacity:.85;font-weight:400}
+.tile.loc span{display:block;line-height:1.45}
+.contact h2.c-h{font-size:clamp(36px,7vw,112px);line-height:1;max-width:14ch;margin-left:auto;margin-right:auto}
+.contact h2.c-h .lime{display:block}
+@media (max-width:620px){h1.hero-h .outline{-webkit-text-stroke:0;color:var(--ink)}.hero .sticker.s1{display:none}}
+@media (max-width:480px){nav{gap:0;padding:5px}nav a{padding:9px 11px;font-size:13px}}
+html,body{overflow-x:clip}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"><span>VIEW ↗</span></div>
+
+<nav>
+  <a href="#top" class="logo">TP</a>
+  <a href="#work">Work</a>
+  <a href="#videos">Videos</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div id="home">
+<header class="hero" id="top">
+  <h1>
+    <span class="line"><span>TANUJ</span></span>
+    <span class="line"><span><span class="outline">PAN</span><span class="hl">DEY</span></span></span>
+  </h1>
+  <p class="hero-tag"><span>Designing Experiences.</span> <span class="o">Building Visual Identities.</span> <span class="hl">Shaping Ideas.</span></p>
+  <p class="lead">I'm Tanuj Pandey, a multidisciplinary Visual Designer working across brand identity, digital experiences, art direction and visual storytelling. I combine research, creative exploration and strategic thinking to translate ideas into meaningful design.</p>
+  <div class="cta-row">
+    <a class="btn dark" href="#work">Explore My Work</a>
+    <a class="btn lime" href="#contact">Get in Touch</a>
+  </div>
+  <div class="sticker s1">✦ 2026 portfolio</div>
+  <div class="sticker s2">AWARD<br>WINNING<br>UI/UX ★</div>
+  <div class="sticker s3">💎</div>
+</header>
+
+<div class="marquee"><div class="track" id="mq1"></div></div>
+<div class="marquee alt"><div class="track" id="mq2"></div></div>
+
+<section id="work"><div class="wrap">
+  <div class="sec-head">
+    <h2>My<br>Work<sup id="count">8</sup></h2>
+    <div class="chips" id="chips">
+      <button class="chip on" data-f="all">All Projects</button>
+      <button class="chip" data-f="jewel">Jewellery &amp; Product</button>
+      <button class="chip" data-f="ux">UI/UX &amp; Digital Products</button>
+      <button class="chip" data-f="fashion">Fashion &amp; Visual Research</button>
+      <button class="chip" data-f="brand">Branding &amp; Campaigns</button>
+    </div>
+  </div>
+  <p class="sec-intro">A collection of design explorations and commissioned projects across visual communication, digital products, branding and creative direction. Each project reflects a considered approach to understanding the brief, exploring possibilities and creating purposeful outcomes.</p>
+  <div class="bento" id="grid"></div>
+</div></section>
+
+<section id="videos"><div class="wrap">
+  <div class="sec-head"><h2>Visual Storytelling<br>&amp; Motion<sup>12</sup></h2></div>
+  <p class="v-intro">An exploration of product storytelling through motion, photography and art direction. This collection features campaigns and short-form films developed for Ethera, a lab-grown diamond jewellery brand, translating product details and brand narratives into engaging visual experiences.</p>
+  <div class="vsec"><div class="cp-row"><div><span class="v-k">Part I</span><h3 class="v-h">Product &amp; craft films</h3><p class="v-sub">Macro light, slow turns and sound-led edits that let the stone do the talking.</p></div>
+    <div class="cp-nav"><button class="v-prev" data-r="0" aria-label="Previous product films">←</button><button class="v-next" data-r="0" aria-label="Next product films">→</button></div></div>
+    <div class="vrow" tabindex="0" aria-label="Product and craft films"></div></div>
+  <div class="vsec"><div class="cp-row"><div><span class="v-k">Part II</span><h3 class="v-h">Unboxing &amp; lifestyle reels</h3><p class="v-sub">Rituals, hacks and everyday moments that place the jewellery in real life.</p></div>
+    <div class="cp-nav"><button class="v-prev" data-r="1" aria-label="Previous lifestyle reels">←</button><button class="v-next" data-r="1" aria-label="Next lifestyle reels">→</button></div></div>
+    <div class="vrow" tabindex="0" aria-label="Unboxing and lifestyle reels"></div></div>
+</div></section>
+
+<section id="ux-work"><div class="wrap">
+  <div class="sec-head"><h2>UI/UX &amp; Digital<br>Products</h2></div>
+  <div class="bento" id="grid2"></div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <div class="sec-head"><h2>Design<br>Perspective</h2></div>
+  <div class="about">
+    <div class="tile big">
+      <h4>About</h4>
+      <p>I'm Tanuj, a multidisciplinary Visual Designer with an interest in how ideas become visual experiences. My practice spans branding, graphic design, digital interfaces, photography and art direction.</p>
+      <p>I approach design through a balance of research, exploration and strategic thinking, bringing clarity to complex ideas and creating visual solutions that connect with people.</p>
+      <p>Whether shaping a brand identity, designing a digital product or developing a visual campaign, my focus remains on creating work that is purposeful, intuitive and visually considered.</p>
+    </div>
+    
+    <div class="tile loc"><h4>Based in</h4><div class="n">India 🇮🇳</div><span>Based in India. Open to collaborations and opportunities across disciplines and geographies.</span></div>
+    <div class="tile skills">
+      <h4>Areas of Expertise</h4>
+      <div class="groups"><div class="grp"><h5>Brand &amp; Communication</h5><div class="pills"><span>Visual Identity</span><span>Brand Design</span><span>Campaign Creatives</span><span>Graphic Design</span></div></div><div class="grp"><h5>Digital Experience</h5><div class="pills"><span>UI/UX Design</span><span>Web Design</span><span>Product Interfaces</span></div></div><div class="grp"><h5>Art &amp; Visual Direction</h5><div class="pills"><span>Art Direction</span><span>Product Photography</span><span>Creative Direction</span></div></div><div class="grp"><h5>Motion &amp; Content</h5><div class="pills"><span>Video Editing</span><span>Motion Design</span><span>Visual Storytelling</span></div></div><div class="grp"><h5>Research &amp; Exploration</h5><div class="pills"><span>Trend Forecasting</span><span>Visual Research</span><span>AI-assisted Imagery</span></div></div></div>
+    </div>
+    <div class="tile tools">
+      <h4>Tools &amp; Technology</h4>
+      <p class="t-desc">The tools I use to explore, develop and execute ideas across digital, visual and motion-based mediums.</p>
+      <div class="groups"><div class="grp"><h5>Design</h5><div class="pills"><span>Figma</span><span>Photoshop</span><span>Illustrator</span></div></div><div class="grp"><h5>Motion &amp; Video</h5><div class="pills"><span>After Effects</span><span>Premiere Pro</span></div></div><div class="grp"><h5>Emerging Technology</h5><div class="pills"><span>Generative AI Tools</span></div></div></div>
+    </div>
+    <div class="tile wins">
+      <h4>Recognition &amp; Selected Achievements 🏆</h4>
+      <ul><li>★ <b>Zephyr</b><span>UI/UX Hackathon — IIT Patna</span></li><li>★ <b>Bridging the Gap</b><span>Award-winning UX project.</span></li><li>★ <b>DigiHaat</b><span>Platform revamp with Nirmit Bharat (ONDC).</span></li></ul>
+    </div>
+    <div class="tile vibe"><div><div class="emo">✦</div><b>The idea leads. The visual follows.</b></div></div>
+  </div>
+</div></section>
+
+</div>
+<main id="case" hidden></main>
+<div class="contact" id="contact">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <h2 class="c-h" style="position:relative">Have an idea? <span class="lime">Let's give it direction.</span></h2>
+  <p style="position:relative">I'm always interested in thoughtful collaborations, challenging design problems and opportunities to create meaningful visual experiences.</p>
+  <p style="position:relative">If you have a project in mind or would like to explore working together, let's connect.</p>
+  <div class="cta-row" style="justify-content:center;position:relative">
+    <a class="btn lime" style="color:var(--ink)" href="https://www.linkedin.com/in/tanuj-pandey-55258223a" target="_blank" rel="noopener">Start a Conversation</a>
+  </div>
+  <footer>
+    <span>© Tanuj Pandey. All rights reserved.</span>
+    <span>Designed and developed by Tanuj Pandey.</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</div>
+
+<script>
+const CDN="";
+const MB="";
+const MEDIA={};
+const LONG={"194720313": "An advertising campaign for the AASARA NGO, built around the little needs that make a big difference.", "208520839": "Garbella is a fashion forecasting project that predicts key trends for the Spring/Summer 2025 season. It explores the convergence of bold, contemporary styles with timeless elegance, focusing on how global influences, sustainability and innovative materials will shape the upcoming fashion landscape.\n\nThe forecast highlights the colours, patterns, fabrics, silhouettes and accessories that will define the season.", "209005949": "This project was made at the UI/UX Hackathon at IIT Patna on February 2, 2024, where it took the top spot after one week of work.\n\nThe brief was a website for the clothing line ZEPHYR that uses a 360° product view to make shopping simpler, more engaging and more personal. ZEPHYR is a virtual reality website with a 360-degree product view that helps shoppers decide with confidence, so the brand can boost satisfaction, loyalty and sales through immersive online shopping.", "210504379": "India's vibrant flower market caters to weddings, festivals and rituals, with roses, marigolds and chrysanthemums among the favourites. As urbanisation reduces garden spaces, the demand for flowers grows, not just for festivals but for daily use.\n\nFlowers hold deep cultural and religious significance, symbolising purity and joy. Research in Patna identified urban consumers' needs and the role of flowers in daily rituals. Pushpanjali aims to bring local flowers to the urban market and give the Indian floral industry a boost.", "212262677": "By bringing AR and AV into the airport, this guide app improves the visitor experience with real-time navigation, information and entertainment. The goal is to make airport navigation easier while giving travellers compelling information through augmented and virtual reality.", "212845367": "Bridging the Gap: Unlocking Online Services for Non-Shoppers tells the story of a vast online world that many are hesitant to explore. The project digs into why some people avoid online shopping, whether that's a lack of trust, comfort with traditional methods or confusion about technology.\n\nThrough research and empathy it uncovers these hidden challenges, then designs tailored solutions that turn online platforms into welcoming spaces, guiding non-shoppers with simplicity, trust and personalised experiences.", "222583355": "The RunXtrm performance collection celebrates the electrifying experience of running: speed, strength and the surge of adrenaline that comes with pushing physical limits.\n\nIt explores the thrilling sensation that propels runners forward to overcome obstacles and break boundaries, blending athleticism, artistry and the human spirit.", "224066359": "An animated dashboard concept, designed in Figma and brought to life with After Effects. Clean data, bold hierarchy and smooth micro-interactions.", "224082411": "Graduation project: revamping the DigiHaat application. As part of an initiative under Nirmit Bharat, a subsidiary of ONDC, this project reimagines digital platform interactions for non-shoppers, with user-centric solutions that empower small businesses and make India's digital commerce more inclusive.\n\nThe work spans the full design journey: primary and secondary research into the behaviours and pain points of non-shoppers and small business owners, a complete design system, low-fidelity wireframes, high-fidelity designs and interactive prototypes, and A/B and usability testing.", "259603097": "Every festival has a sound. A festive jewellery collection campaign for the Jhankaar collection.", "259605041": "Six stories, one light. A series of AI-generated jewellery images, art-directed as six colour-led stories. Every frame is built around a single hero piece, with props, palette and daylight chosen so the stone is always the first thing you see.", "259605359": "Big Bling: all that glitters. A bold statement jewellery series.", "259607069": "A series of short unboxing films for a fine jewellery brand, made for social.", "259607937": "Jewellery product films: close, slow and full of sparkle. Shot and edited in Premiere Pro.", "259631613": "Occasion-led performance creatives for a lab-grown diamond jewellery house: proposals, anniversaries, weddings and gifting. Every frame pairs an emotional headline with one hero piece and a single, unmistakable call to action.", "259640833": "Photography and graphic design exploring desire and value in fine jewellery. Made in Photoshop and Illustrator.", "259649431": "Lifestyle and seasonal creatives that set fine jewellery among everyday indulgences (fruit, ice, dessert and cocktails) so lab-grown diamonds feel playful, wearable and impossible to overlook."};
+const CAMP={"259631613": {"line": "Love, set in gold and made clear in a single frame.", "tags": "Proposal · Anniversary · Wedding · Gifting", "caps": ["The easiest YES.", "For the hands that protected you.", "The ring before the “I do”.", "A big question needs a sparkly answer.", "Make it an anniversary to remember.", "Your big day deserves a personal touch.", "A diamond for yet another chapter.", "Sparkle for the years you’ve shared.", "Sparkle, worn.", "Your big day needs a little extra sparkle.", "Take the hint, get the ring."], "pal": ["#63aa8a", "#f28439", "#ff809d", "#13213c", "#c9a26b", "#f5f1e6"]}, "259649431": {"line": "Desire, served chilled, with a twist of citrus.", "tags": "Fruit · Ice · Dessert · Cocktails", "caps": ["Melt the ice. Not the shine.", "The only thing hotter than the season.", "Honey, the spark(le) is real.", "Cherry picked, for you.", "Diamonds & Dessert.", "Your sparkling happy hour upgrade.", "A fresh take on sparkle.", "Sparkle state of mind.", "A masterclass in stealing attention.", "In love with the shape of you.", "Stack it like you mean it.", "A full circle of good decisions.", "Rings made for real days.", "Rings made for real days, at tea.", "Your daily dose of Vitamin D(iamond)."], "pal": ["#63aa8a", "#f28439", "#ff809d", "#c80f2e", "#f2c94b", "#fbf8f1"]}, "259640833": {"line": "Luxury that does the maths, and still looks devastating.", "tags": "Statement · Price comparison · Festive offers", "caps": ["A million girls would kill for this necklace.", "A million girls would kill for this ring.", "This isn’t just a bangle.", "4500+ ways to find your one.", "Same sparkle, better price: studs.", "Gold prices hurting your wallet?", "Akshaya Tritiya Offer", "Missed Akshaya Tritiya?", "More reasons to say, I’ll take it.", "Claim your free gold.", "Same sparkle, better price."], "pal": ["#8c1c1b", "#d7261e", "#f28439", "#ff809d", "#63aa8a", "#fbf7ee"]}};
+const LOCAL={'259631613':1,'259649431':1,'259640833':1};
+const ORD=["sunlit","259649431","jhankaar","259605359","259631613","259640833","zephyr","212262677"];
+const KEEP={sunlit:1,jhankaar:1,zephyr:1,'259649431':1,'259640833':1,'259631613':1,'259605359':1,'212262677':1};
+const cover=p=>{const id=p.u.split('/')[0];return `img/covers/${id}.webp`};
+const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const projects=[
+ {t:"Sunlit",c:"jewel",u:"sunlit/Sunlit",d:"Six stories, one light. A generative AI jewellery series art-directed as six colour-led chapters, each built around a single hero piece.",s:"w2 h2"},
+ {t:"Zephyr",c:"ux",u:"zephyr/Zephyr",d:"First place at the UI/UX Hackathon, IIT Patna. A luxury fashion storefront with 360° product views and a VR fitting mode, designed in one week.",award:1},
+ {t:"Jhankaar",c:"jewel",u:"jhankaar/Jhankaar",d:"Every festival has a sound. A festive lookbook of nine gold jhumkas, told in four chapters from Karwa Chauth to full bloom."},
+ {t:"The Sensorial Edit",c:"jewel",img:"8cc4c5259649431.Y3JvcCw0MzIwLDMzNzksMCw0NzA.png",u:"259649431/THE-SENSORIAL-EDIT",d:"Lifestyle and seasonal creatives that set fine jewellery among everyday indulgences (fruit, ice, dessert, cocktails) so lab-grown diamonds feel playful and impossible to overlook.",s:"w2 h2"},
+ {t:"Desire and Value",c:"jewel",img:"215d71259640833.Y3JvcCw0MzIwLDMzNzksMCwzNjI0.png",u:"259640833/Desire-and-Value",d:"Photography and graphic design for a jewellery brand. Photoshop and Illustrator."},
+ {t:"Moments that Matter",c:"jewel",img:"265da8259631613.Y3JvcCwyOTA5LDIyNzUsNzQ5LDY4NA.png",u:"259631613/Moments-that-Matter",d:"Occasion-led performance creatives for proposals, anniversaries, weddings and gifting. One emotional headline, one hero piece, one clear call to action."},
+ {t:"Big Bling",c:"jewel",img:"b428ea259605359.Y3JvcCw0ODAwLDM3NTQsMCwxMzQy.png",u:"259605359/BIG-BLING",d:"A generative AI image campaign: five cocktail rings, each named after a classic drink.",s:"w2"},
+ {t:"Sunlit: Stories of Jewellery & Light",c:"jewel",img:"4ba140259605041.Y3JvcCwzMjAxLDI1MDQsNjY1LDI5NDg.jpg",u:"259605041/Sunlit-Stories-of-Jewellery-Light",d:"Six stories, one light. AI-generated jewellery images art-directed as six colour-led stories, each built around a single hero piece.",s:"h2"},
+ {t:"Product Shoot",c:"jewel",img:"1ec412259607937.Y3JvcCw1MDcyLDM5NjcsMCwyNTYx.png",u:"259607937/PRODUCT-SHOOT",d:"Jewellery product photography and video. Premiere Pro."},
+ {t:"Jewellery Unboxing Video",c:"jewel",img:"cd941e259607069.Y3JvcCw0Njk2LDM2NzMsMCwxMjY2.png",u:"259607069/JEWELLERY-UNBOXING-VIDEO",d:"A short-form unboxing film for a fine jewellery brand."},
+ {t:"Jhankaar Collection",c:"jewel",img:"89a314259603097.Y3JvcCw0MTAwLDMyMDYsMCwxNjAz.png",u:"259603097/JHANKAAR-COLLECTION",d:"Every festival has a sound. A festive collection campaign.",s:"w2"},
+ {t:"Bridging the Gap",c:"ux",img:"6f366e212845367.Y3JvcCw1NjM1LDQ0MDcsMCww.jpg",u:"212845367/BRIDGING-THE-GAP-AWARD-WINNING-UI-UX-PROJECT",d:"Award-winning UX research into why some people avoid online shopping, and how to unlock online services for non-shoppers.",s:"w2 h2",award:1},
+ {t:"Zephyr",c:"ux",img:"c62502209005949.Y3JvcCwzMDU2LDIzOTAsNDA4LDI5NQ.jpg",u:"209005949/ZEPHYR-(Award-Winning-UI-UX-Project)",d:"A clothing-line website built in one week at the UI/UX Hackathon, IIT Patna, which took the top spot.",award:1},
+ {t:"Revamping DigiHaat",c:"ux",img:"e70e2e224082411.Y3JvcCwxODY5LDE0NjIsNzcyLDA.png",u:"224082411/Revamping-DigiHaat-Graduation-Project",d:"Graduation project with Nirmit Bharat (ONDC), reimagining digital platform interactions for non-shoppers."},
+ {t:"Orbit Dashboard",c:"ux",img:"9984a3224066359.Y3JvcCw1NzM4LDQ0ODgsMTIzNSw4MjM.png",u:"224066359/ORBIT-DASHBOARD",d:"Animated dashboard UI and web design. Figma and After Effects.",s:"w2"},
+ {t:"AR Navigator",c:"ux",img:"056fb5212262677.Y3JvcCw4ODA4LDY4OTAsMjYxLDA.jpg",u:"212262677/AR-NAVIGATOR",d:"A UX/UI case study: an AR airport guide for real-time navigation, flight steps and nearby offers."},
+ {t:"Garbella Trendbook",c:"fashion",img:"f8e54a208520839.Y3JvcCwxODU0LDE0NTAsNTczLDM5OQ.jpg",u:"208520839/GARBELLA-(TRENDBOOK)",d:"Fashion forecast for Spring/Summer 2025: bold contemporary styles meet timeless elegance, global influence and sustainability.",s:"h2"},
+ {t:"RunXtrm",c:"fashion",img:"ac2e16222583355.Y3JvcCwzNDg1LDI3MjYsMTg5LDA.png",u:"222583355/RUNXTRM",d:"A performance running collection capturing speed, strength and the surge of adrenaline."},
+ {t:"Pushpanjali",c:"brand",img:"006034210504379.68c6a7026666e.png",u:"210504379/PUSHPANJALI-A-Step-towards-Spritiual-Faith",d:"A step towards spiritual faith: a brand built around India's vibrant flower market for weddings, festivals and rituals.",s:"w2"},
+ {t:"Aasara: Little Needs",c:"brand",img:"440e07194720313.Y3JvcCwyNzUxLDIxNTIsMzQwLDA.jpg",u:"194720313/AASARA-Little-Needs-(Advertising-Campaign)",d:"An advertising campaign for the AASARA NGO."}
+].filter(p=>KEEP[p.u.split('/')[0]]).sort((a,b)=>ORD.indexOf(a.u.split('/')[0])-ORD.indexOf(b.u.split('/')[0]));
+const labels={jewel:"Jewellery & Product",ux:"UI/UX & Digital Products",fashion:"Fashion & Visual Research",brand:"Branding & Campaigns"};
+const grid=document.getElementById('grid');
+grid.innerHTML=projects.map(p=>`<a class="card" data-c="${p.c}" href="#${slug(p.t)}">
+  <div class="pic"><span class="tag t-${p.c}">${labels[p.c]}</span>${p.award?'<span class="award" title="Award winning">🏆</span>':''}
+  <picture>${p.u.startsWith("sunlit/")?'<source media="(max-width:620px)" srcset="img/covers/m/sunlit.webp">':""}<img src="${cover(p)}" alt="${p.t}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.card').classList.add('noimg');this.remove()"></picture><span class="ph">${p.t}</span></div>
+  <div class="meta"><h3>${p.t}</h3><p>${p.d}</p><div class="go"><span>View project</span><i>→</i></div></div></a>`).join('');
+
+// marquees
+const words1=["IDEATION","✦","VISUALISATION","✦","ART DIRECTION","✦","GRAPHIC DESIGN","✦","UI/UX","✦","MOTION","✦"];
+const words2=["THE IDEA LEADS","✦","THE VISUAL FOLLOWS","✦","HACKATHON WINNER","✦","DESIGNED IN INDIA","✦"];
+const fill=(id,w)=>{const s=w.map(x=>`<span>${x}</span>`).join('');document.getElementById(id).innerHTML=s+s+s+s};
+fill('mq1',words1);fill('mq2',words2);
+
+{const g2=document.getElementById('grid2');grid.querySelectorAll('.card[data-c=ux]').forEach(c=>g2.appendChild(c))}
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.card').forEach((c,i)=>{c.style.transitionDelay=(i%4)*60+'ms';io.observe(c)});
+
+function layout(){document.querySelectorAll('.bento').forEach(b=>{let k=0;b.querySelectorAll('.card').forEach(c=>{c.classList.remove('wide');if(c.classList.contains('hide'))return;const g=Math.floor(k/5),pos=k%5;if(pos===(g%2?1:0))c.classList.add('wide');k++})});const u=document.getElementById('ux-work');if(u)u.hidden=!u.querySelector('.card:not(.hide)')}
+layout();
+// filters
+document.getElementById('chips').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));
+  const f=b.dataset.f;let n=0;
+  document.querySelectorAll('.card').forEach(c=>{const show=f==='all'||c.dataset.c===f;c.classList.toggle('hide',!show);if(show){n++;c.classList.add('in')}});
+  document.getElementById('count').textContent=n;layout();
+});
+
+// counter
+const cnt=document.querySelector('[data-count]');
+if(cnt)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();let v=0;const end=+cnt.dataset.count;const t=setInterval(()=>{cnt.textContent=++v;if(v>=end)clearInterval(t)},60)}}).observe(cnt);
+
+// cursor
+const cur=document.getElementById('cursor');let mx=0,my=0,cx=0,cy=0;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+(function loop(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(loop)})();
+document.addEventListener('mouseover',e=>cur.classList.toggle('big',!!e.target.closest('.card')));
+
+// sticker drag-ish parallax
+addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
+  document.querySelectorAll('.sticker').forEach((s,i)=>s.style.translate=`${x*(i+1)*18}px ${y*(i+1)*18}px`)});
+
+const home=document.getElementById('home'),cs=document.getElementById('case');
+const esc=x=>x.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function media(id,m){return ''}
+function route(){const h=decodeURIComponent(location.hash.slice(1));const i=projects.findIndex(p=>slug(p.t)===h);
+  if(i<0){cs.hidden=true;home.hidden=false;if(h){const el=document.getElementById(h);el&&el.scrollIntoView()}return}
+  const p=projects[i],id=p.u.split('/')[0],nx=projects[(i+1)%projects.length];
+  const top=`<div class="case-top"><a class="btn" href="#work">← All work</a><span class="tag t-${p.c}">${labels[p.c]}</span></div>`;
+  const nxt=`<a class="next" href="#${slug(nx.t)}"><span>Next project</span><b>${esc(nx.t)} →</b></a>`;
+  if(id==='212262677'){const A='img/212262677/',all=[];
+   const fig=(f,cap,cls='')=>{all.push({src:A+f+'.webp',cap});return `<figure class="${cls}" data-g="${all.length-1}"><img src="${A}${f}.webp" alt="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`};
+   const nav=k=>`<div class="cp-nav"><button data-s="${k}" data-d="-1" aria-label="Previous">←</button><button data-s="${k}" data-d="1" aria-label="Next">→</button></div>`;
+   const goals=['Create a straightforward, easy-to-use smartphone app that helps passengers navigate airports quickly.','Use augmented reality to direct passengers to amenities, translate signs and create interactive maps.','Add audiovisual elements: audio guides, safety advisories and engaging content.','Personalise the experience with tailored suggestions, flight status updates and relevant services based on where you are.'];
+   const steps=[['Discover','Finding patterns and insights in the current user journey, spotting opportunity areas and understanding user needs.'],['Define','Client interaction and secondary research to understand the needs of the domain.'],['Ideate','Ideating and evaluating through iterative journey mapping.'],['Design','Designing lo-fi and hi-fi screens for mobile.']];
+   const personas=[['Sarah Khandal','24 · Marketing executive','Tech-savvy and loves shopping, but struggles to find the best local deals.',['Find the best retail deals fast','Get the most value for her money','Search deals by location or criteria'],['No single place that collects store offers','Time-consuming hunting across shops','Too many irrelevant offers'],'persona1'],['Rahul Mehta','28 · Business consultant','Travels often to new airports and wants real-time help to make trips easier.',['Reach the gate without getting lost','Real-time flight and gate updates','Discover airport deals and lounges'],['Large, unfamiliar, complex airports','Misses airport-only deals','Very little time between flights'],'persona2']];
+   const hmw=['How might we enable passengers to navigate all the pre-flight procedures without help from others?','How might we make airport navigation more intuitive while telling passengers every step to take before boarding?','How might we give airport passengers better assistance on all the important boarding steps?','How might we add fun elements to passengers’ interaction with the airport around them?','How might we enable users to compare all available offers across every store?','How might we gamify navigating to seating areas to make the airport experience more enjoyable?'];
+   const opps=[['Airline navigation',['Overview of locations with a defined path','Relevant info about your flight','Checklist of steps before boarding','Prohibited items shown visually','Gamified route navigation','Emergency route and health contacts']],['Airport shops',['Compare offers across all stores','Overview of shops with a defined path','Find a specific store faster','Gamified navigation to seating','Clearer visuals for gates']],['Shopping in the market',['Shops overview with navigation','Parking navigation and finding your car','Compare offers and food deals','Brand visuals that excite','Express checkout for 2 items or fewer']]];
+   const quad=[['High value, low effect','Real-time AR navigation · scan your ticket to see every step before boarding · interactive pre-boarding checklist · AR offer visuals · pinned flight card · smart search'],['High value, high effect','Prohibited-items scanner while packing · AR try-on retail while you wait · interactive art installations · points and rewards for exploring the terminal'],['Low value, low effect','Real-time translation with staff · glow and neon signage · QR checkpoints for guides · path lines to your destination · DigiYatra-style ID verification'],['Low value, high effect','Bigger experiences that were parked for later']];
+   cs.innerHTML=top+`<div class="cp-hero"><div><span class="bb-ai" style="background:var(--lime);color:var(--ink)">📱 UX/UI case study</span><h1 class="case-title">AR Navigator</h1><p class="cp-line">An AR airport guide that gets you to your gate and to the best deals without getting lost.</p><p class="cp-tags">Augmented reality · Mobile and tablet · Airport navigation</p></div>${fig('hero','AR Navigator: airport guide app','cp-feature ar-hero')}</div>
+   <div class="cp-facts"><div><span>Project</span>AR airport guide app</div><div><span>My role</span>UX research and UI design</div><div><span>Platform</span>Mobile and tablet</div><div><span>Process</span>Discover, define, ideate, design</div></div>
+   <div class="bb-idea"><p class="bb-quote">Airports are huge, confusing and full of deals you never find. <em>What if your phone could just show you the way?</em></p>
+   <div class="bb-cols"><p>By bringing AR and audiovisual features into the airport, the Airport Guide App gives visitors real-time navigation, information and entertainment.</p><p>The goal: give travellers compelling information while using augmented and virtual reality to make airport navigation easier.</p></div></div>
+   <h2 class="cp-h">Project goals</h2><div class="ar-cards">${goals.map((g,i)=>`<div class="ar-card"><b>0${i+1}</b><p>${g}</p></div>`).join('')}</div>
+   <h2 class="cp-h">Design process</h2><div class="ar-steps">${steps.map(([t,d],i)=>`<div class="ar-step"><span>${i+1}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+   ${fig('timeline','Progress timeline: from research to hi-fi prototype','ar-wide')}
+   <h2 class="cp-h">Research</h2><div class="ar-two"><div class="ar-card"><h3>Domain research</h3><ul><li>AR-assisted tours and AR guides</li><li>Similar AR-based app experiences</li><li>Accessibility and navigation in AR/VR</li><li>Gamification and UI interactions in AR/VR</li><li>Case studies: Heathrow AR indoor navigation, Google Maps Live View and more</li></ul></div>
+   <div class="ar-card"><h3>AR devices explored</h3><div class="pills">${['Smartphones & tablets','AR glasses','Headsets & helmets','AR projectors','AR contact lenses','Depth cameras'].map(x=>`<span>${x}</span>`).join('')}</div><p style="margin-top:14px">Phones won: everyone already carries one, and ARKit and ARCore make AR possible without extra hardware.</p></div></div>
+   ${fig('fov','Designing for the comfortable field of view','ar-wide')}
+   <h2 class="cp-h">Meet the users</h2><div class="ar-two">${personas.map(([n,m,b,g,pp,f])=>`<div class="ar-persona">${fig(f,n)}<h3>${n}</h3><span class="ar-meta">${m}</span><p>${b}</p><div class="ar-gp"><div><h4>Goals</h4><ul>${g.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4>Pain points</h4><ul>${pp.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></div>`).join('')}</div>
+   <div class="cp-row"><h2 class="cp-h">Journey mapping</h2>${nav(0)}</div><div class="hs ar-hs" tabindex="0">${fig('journey1','Journey 1: airport navigation')}${fig('journey2','Journey 2: market shopping')}${fig('journey3','Journey 3: airport shops')}</div>
+   <div class="ar-pov"><span>Point of view</span><p>Users need real-time navigation help for things like boarding flights, and details about offers from nearby stores, because they struggle to find the best deals and to take the right path through the airport.</p></div>
+   <h2 class="cp-h">Opportunities</h2><div class="ar-three">${opps.map(([t,l])=>`<div class="ar-card"><h3>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+   <h2 class="cp-h">How might we…</h2><div class="ar-hmw">${hmw.map((h,i)=>`<div><b>${i+1}</b><p>${h}</p></div>`).join('')}</div>
+   <div class="cp-row"><h2 class="cp-h">Ideation</h2>${nav(1)}</div><div class="hs ar-hs" tabindex="0">${fig('idea1','Initial ideation')}${fig('idea2','Ideation rating')}${fig('idea3','Ideation selection')}</div>
+   <h2 class="cp-h">Value vs effect</h2><div class="ar-quad">${quad.map(([t,d],i)=>`<div class="q${i}"><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+   <h2 class="cp-h">Information architecture</h2>${fig('ia','Information architecture: home, navigation, profile and shopping','ar-wide')}
+   <div class="cp-row"><h2 class="cp-h">Final screens</h2>${nav(2)}</div><div class="hs ar-screens" tabindex="0">${[['s1','Home: good morning, scan your ticket'],['s2','Scan your barcode'],['s3','Scan complete'],['s4','Boarding pass'],['s5','Flight details and boarding steps'],['s6','Walk towards security'],['s7','Airport map'],['s8','Live AR navigation'],['s9','AR guide to your seat'],['s10','Filter offers'],['s11','Filter by category'],['s12','Choose where to navigate'],['s13','AR offers on the street'],['s14','AR shop finder']].map(([f,c])=>fig(f,c)).join('')}</div>
+   <div class="cp-row"><h2 class="cp-h">Tablet screens: airport digital trolley</h2>${nav(3)}</div><div class="hs ar-hs ar-tabs" tabindex="0">${fig('tab1','Digital trolley: welcome')}${fig('tab2','Digital trolley: flight info')}${fig('tab3','Digital trolley: navigation')}${fig('tab4','Digital trolley: offers')}</div>
+   ${fig('mock','AR Navigator in context','ar-wide')}`+nxt;
+   cs.querySelectorAll('figure[data-g]').forEach(f=>f.addEventListener('click',()=>openLb(all,+f.dataset.g)));
+   const rows=cs.querySelectorAll('.hs');cs.querySelectorAll('.cp-nav button').forEach(b=>b.onclick=()=>{const r=rows[+b.dataset.s];r.scrollBy({left:(+b.dataset.d)*(r.querySelector('figure').offsetWidth+20),behavior:'smooth'})});
+} else if(id==='sunlit'||id==='jhankaar'||id==='zephyr'){const A='img/'+id+'/',all=[];
+   const fig=(f,cap,cls='')=>{all.push({src:A+f+'.webp',cap});return `<figure class="${cls}" data-g="${all.length-1}"><img src="${A}${f}.webp" alt="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`};
+   let k=0;const nav=()=>{const n=k++;return `<div class="cp-nav"><button data-s="${n}" data-d="-1" aria-label="Previous">←</button><button data-s="${n}" data-d="1" aria-label="Next">→</button></div>`};
+   const dots=pal=>`<span class="st-dots">${pal.map(c=>`<i style="background:${c}"></i>`).join('')}</span>`;
+   let html='';
+   if(id==='sunlit'){
+    const ch=[['01','The Citrus Edit','Lemon, orange and pink grapefruit become pedestals of colour. Cut fruit throws a warm, juicy light that makes diamonds and yellow gold feel fresh.',['#E9B41C','#E8892B','#D9534A','#F4E9DC'],[['c1a','Halo pendant on lemon'],['c1b','Sunburst pendant on a halved orange'],['c1c','Laurel climbers on grapefruit'],['c1d','Flower drops hung from the rind']]],
+     ['02','Match Point','Tennis bracelets meet their namesake. Clay, chartreuse and candy-pink courts turn a classic line of stones into a playful, sporting story.',['#C8623E','#D7E043','#F2A7C3','#3F6B4A'],[['c2a','Pear-cut line on a clay ball'],['c2b','Baguette line on a split court'],['c2c','Candy courts: a slim gold tennis line']]],
+     ['03','In Bloom','Rings and chains rest on stems and petals against an open sky: the sharp brilliance of a diamond set against the softness of a flower.',['#A9C9E8','#F0B6C6','#7FA36B','#F2C230'],[['c3a','Pavé link chain in blossom'],['c3b','The coil'],['c3c','Baguette band between saffron and periwinkle petals']]],
+     ['04','Sun & Sand','Warm sand is the only prop. High jewellery set down in midday sun, with sapphire and yellow diamond glowing against golden grain.',['#D9BC94','#1F3F99','#F1C84B','#BFD6E6'],[['c4a','Sapphire collar on sand'],['c4b','Yellow pear']]],
+     ['05','Coral Hour','Golden-hour portraits in tangerine and pink. Earrings, rings and cuffs worn with ease, framed like a summer fashion editorial.',['#F07B2E','#EE6A9A','#C9A27A','#6E9BC8'],[['c5a','Drops in the rear-view mirror'],['c5b','Huggie pair, styled skin to skin'],['c5c','Golden hour: studs, ring and tennis line'],['c5d','Toi et moi cuff on hot pink denim']]],
+     ['06','Second Skin','Close, quiet crops on the body. Bracelets, layered necklaces and stacked rings in nude tones, where the jewellery reads as part of the person wearing it.',['#EFD3C2','#E3B3AE','#CDB8A5','#F7EFE8'],[['c6a','Layered baguette necklace'],['c6b','Stacked lines on a peach sleeve'],['c6c','Bezel bracelet and fine stacked rings']]]];
+    html=`<div class="cp-hero"><div><span class="bb-ai">✦ Generative AI imagery</span><h1 class="case-title">Sunlit</h1><p class="cp-line">Six stories of jewellery and light.</p><p class="cp-tags">Art direction · Prompt design · Layout</p></div>${fig('cover','Sunlit: butterfly ring among pink lilies','cp-feature')}</div>
+    <div class="cp-facts"><div><span>Project</span>AI jewellery series</div><div><span>Medium</span>Generative AI</div><div><span>Frames</span>20 across 6 stories</div><div><span>Format</span>Social, 4:5</div></div>
+    <div class="bb-idea"><p class="bb-quote">Six stories, <em>one light.</em></p><div class="bb-cols"><p>Each story is built around one hero piece. Props, palette and daylight are chosen so the stone is always the first thing you see.</p><p>Every chapter has its own colour key, from citrus yellow to nude pink, so the series reads as one portfolio but never repeats itself.</p></div></div>
+    ${ch.map(([n,t,d,pal,fr])=>`<section class="st-ch"><div class="st-head"><span class="st-n">${n}</span><div><h2 class="cp-h">${esc(t)}</h2><p>${esc(d)}</p>${dots(pal)}</div>${nav()}</div><div class="hs st-row" tabindex="0">${fr.map(([f,c])=>fig(f,c)).join('')}</div></section>`).join('')}`;
+   } else if(id==='jhankaar'){
+    const ch=[['I','The Rhythm of Celebration','Gold that moves the way music does.',[['hero','We can hear the Jhankaar of festivals'],['plate1','The Jhankaar: gold, in perfect time'],['arch2','The rhythm of celebration']]],
+     ['II','Of Karwa Chauth','A day of fasting, a night of moonlight, and gold that remembers both.',[['ritual','The Ritual: the thali, the sindoor, the gold'],['prayer','The Prayer: a quiet moment, a bright jhumka'],['regal','The Regal: grand, without raising its voice'],['promise','The Promise: love, worn close to the face']]],
+     ['III','In Bloom','Jasmine, mint silk and petals rendered in gold.',[['blooming','Blooming: a fan of gold against mint silk'],['festive','Festive Feels: a single chain, a slow sway'],['golden','Golden Hour: gold that catches the lamplight'],['ringing','Ringing: tiers of gold that chime as you move']]]];
+    const pieces=[['j1',"Pretty Lady's",'A soft cascade, framed by jasmine'],['j2','Sufi','A meditative twirl, in gold'],['j3','The Bareilly','A floral classic, made to sway'],['j4','Tana-Bana','Threads of gold on a long drop'],['j5','Whatt','Padma petals, rooted in heritage'],['j6','Minara','Tiered like a minaret'],['j7','Gul','A single bloom in gold'],['j8','Ikat','Where weaving meets adornment'],['j9','Jhumree','A playful bell that never stops moving']];
+    html=`<div class="cp-hero"><div><span class="bb-ai" style="background:#C9973F;color:#1a1208">✦ Festive lookbook</span><h1 class="case-title">Jhankaar</h1><p class="cp-line">Every festival has a sound. Ours is the jhankaar.</p><p class="cp-tags">Lookbook · Art direction · Social creatives</p></div>${fig('cover','Jhankaar: the rhythm of celebration','cp-feature')}</div>
+    <div class="cp-facts"><div><span>Project</span>Festive lookbook</div><div><span>Collection</span>Gold jhumkas</div><div><span>Pieces</span>9 jhumkas, 20 frames</div><div><span>Format</span>28-page lookbook and social</div></div>
+    <div class="bb-idea"><p class="bb-quote">The soft chime of gold as you turn your head. <em>That is the jhankaar.</em></p><div class="bb-cols"><p>The lookbook is structured like a piece of music: a prelude, three movements and an index. Each movement sets the jhumkas in a different festive moment, from the Karwa Chauth moon to jasmine and mint silk.</p><p>Warm lamplight, deep maroons and gold keep the palette ceremonial, while arched frames and generous white space give the editorial pages room to breathe.</p></div></div>
+    ${ch.map(([n,t,d,fr])=>`<section class="st-ch"><div class="st-head"><span class="st-n">${n}</span><div><h2 class="cp-h">${esc(t)}</h2><p>${esc(d)}</p></div>${nav()}</div><div class="hs st-row" tabindex="0">${fr.map(([f,c])=>fig(f,c)).join('')}</div></section>`).join('')}
+    <section class="st-ch"><div class="st-head"><span class="st-n">IV</span><div><h2 class="cp-h">The Jhumkas</h2><p>Nine pieces, each with its own rhythm.</p></div>${nav()}</div><div class="hs st-row st-tall" tabindex="0">${pieces.map(([f,t,d])=>fig(f,`No. ${f.slice(1).padStart(2,'0')} · ${t}: ${d}`)).join('')}</div></section>
+    <h2 class="cp-h">Colour story</h2><div class="cp-pal">${[['#C9973F','Temple gold'],['#6B1E23','Sindoor maroon'],['#A8CDBD','Mint silk'],['#F5EEE3','Jasmine ivory']].map(([c,n])=>`<div style="background:${c}"><span>${n} ${c}</span></div>`).join('')}</div>`;
+   } else {
+    const finds=[['Sizing','Sizes vary between products and brands. Detailed size guides and a virtual fitting mode reduce guesswork.'],['Delivery','Delays and unclear timelines frustrate users. Transparent tracking keeps them informed.'],['Returns','Complex returns deter purchase. A simple, clearly explained return flow builds trust.'],['Personalisation','Users struggle to find their style. Recommendations based on behaviour shorten the search.'],['Security','Users hesitate to share payment details. Visible security cues and trusted gateways help.']];
+    const hmw=['make shopping on mobile more engaging and personal?','reduce returns caused by size discrepancies?','offer flexible payments that increase trust?','use reviews and user content to build confidence?','time offers so they help rather than interrupt?','design an interface that encourages exploration?'];
+    const feats=[['360° views','Watch a pre-recorded 360° turn of the garment instead of swiping through flat images.'],['VR view','Inspect stitching, fabric and fall in a VR mode the shopper controls.'],['Double tracking','Track an order on the site and through a second partner link.'],['Anonymous account','Shop without revealing identity, for privacy-minded buyers.'],['Distinct sections','Upcoming, trending and related edits give every category its own path.']];
+    html=`<div class="cp-hero"><div><span class="bb-ai">🏆 1st place · UI/UX Hackathon, IIT Patna</span><h1 class="case-title">Zephyr</h1><p class="cp-line">A luxury fashion storefront where you can turn a garment around before you buy it.</p><p class="cp-tags">UX research · Interface design · Micro-interactions</p></div>${fig('hero','Zephyr: The Luxury Bridal Collection homepage','cp-feature')}</div>
+    <div class="cp-facts"><div><span>Event</span>UI/UX Hackathon, IIT Patna</div><div><span>Timeline</span>1 week, Feb 2024</div><div><span>Platform</span>Responsive web and web app</div><div><span>Tools</span>Figma, Spline, After Effects</div></div>
+    <div class="bb-idea"><p class="bb-quote">Online fashion asks you to trust a flat photo. <em>Zephyr lets you look closer.</em></p><div class="bb-cols"><p>The brief: design a website for Zephyr, a clothing brand, with 360° product views that improve the online shopping experience.</p><p>Our answer combined a calm, editorial storefront with immersive 360° and VR views, so shoppers can judge fabric, fit and detail before they commit. The concept took the top spot.</p></div></div>
+    <h2 class="cp-h">What research told us</h2><p class="st-lead">We interviewed shoppers with qualitative and quantitative questions, then mapped 12 recurring problems. Five shaped the design.</p>
+    <div class="ar-cards st-feats">${finds.map(([t,d],i)=>`<div class="ar-card"><span class="st-n">0${i+1}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+    <div class="st-two">${fig('comp','Competitive analysis: features across Defacto, SHEIN, Zara and others')}${fig('persona','Persona: Amit Agrawal, 24, engineer in Mumbai')}</div>
+    <div class="st-two">${fig('empathy','Empathy map: says, thinks, does, feels')}${fig('task','Task map: entice, enter, engage, exit and extend')}</div>
+    <h2 class="cp-h">How might we…</h2><div class="ar-hmw">${hmw.map((h,i)=>`<div><b>${i+1}</b><p>How might we ${h}</p></div>`).join('')}</div>
+    <h2 class="cp-h">Structure</h2><div class="st-two">${fig('ia','Information architecture')}<figure class="st-flow" data-g="${all.push({src:A+'flow.webp',cap:'User flow from landing to checkout'})-1}"><div class="st-clip"><img src="${A}flow.webp" alt="User flow from landing to checkout" loading="lazy"></div><figcaption>User flow from landing to checkout · tap to view in full</figcaption></figure></div>
+    <h2 class="cp-h">Features that answer the research</h2><div class="ar-cards st-feats">${feats.map(([t,d])=>`<div class="ar-card"><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+    <div class="cp-row"><h2 class="cp-h">High-fidelity task flow</h2>${nav()}</div><div class="hs st-row st-ui" tabindex="0">${[['hf1','Homepage with annotations'],['hf2','Collection listing'],['hf3','Product page with 360° and VR views'],['hf4','Bag and checkout'],['hf5','Account and order tracking'],['hf6','Order confirmation']].map(([f,c])=>fig(f,c)).join('')}</div>
+    <h2 class="cp-h">Prototype</h2>${fig('proto','Figma prototype: the full connected flow','ar-wide')}`;
+   }
+   cs.innerHTML=top+html+nxt;
+   cs.querySelectorAll('figure[data-g]').forEach(f=>f.addEventListener('click',()=>openLb(all,+f.dataset.g)));
+   const rows=cs.querySelectorAll('.hs');cs.querySelectorAll('.cp-nav button').forEach(b=>b.onclick=()=>{const r=rows[+b.dataset.s];r.scrollBy({left:(+b.dataset.d)*(r.querySelector('figure').offsetWidth+20),behavior:'smooth'})});
+  } else if(id==='259605359'){const B='img/259605359/',all=[];
+   const fig=(f,cap,cls='')=>{all.push({src:B+f+'.webp',cap});return `<figure class="${cls}" data-g="${all.length-1}"><img src="${B}${f}.webp" alt="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`};
+   const hero=fig('hero','Big Bling: All That Glitters','cp-feature');
+   const wides=[['wide1','Inspired by cocktail'],['wide2','All That Glitters, the hero ring'],['wide3','Clover Club'],['wide4','Cosmopolitan'],['wide5','Manhattan']].map(([f,c])=>fig(f,c)).join('');
+   const flow=[['flow1','I','Pre-buzz','Close crops and teasing lines build curiosity before the reveal.'],['flow2','II','The Reveal','The BIG BLING wordmark lands with the hero ring and the campaign line.'],['flow3','III','The Cocktail Edit','One ring, one cocktail. Product posts carry the ring name and code.']].map(([f,n,t,d])=>`<div class="bb-step">${fig(f,t)}<div><span class="bb-n">${n}</span><h3>${t}</h3><p>${d}</p></div></div>`).join('');
+   const rings=[['ring1','Manhattan'],['ring2','Gimlet'],['ring3','Cosmopolitan'],['ring4','Clover Club'],['ring5','Limoncello']].map(([f,c])=>fig(f,c+' cocktail ring')).join('');
+   const more=[['reveal1','The reveal: hero ring'],['reveal2','The reveal: on hand'],['teaser1','Teaser: the first round'],['teaser2','Teaser: All That Glitters'],['pair1','Pairings: Manhattan and Gimlet'],['pair2','Pairings: escape and refresh'],['limoncello','Limoncello cocktail ring']].map(([f,c])=>fig(f,c)).join('');
+   const nav=k=>`<div class="cp-nav"><button data-s="${k}" data-d="-1" aria-label="Previous">←</button><button data-s="${k}" data-d="1" aria-label="Next">→</button></div>`;
+   cs.innerHTML=top+`<div class="cp-hero"><div><span class="bb-ai">✦ Generative AI imagery</span><h1 class="case-title">Big Bling</h1><p class="cp-line">All That Glitters. Inspired by cocktail, made for the spotlight.</p><p class="cp-tags">Cocktail ring collection · Social campaign</p></div>${hero}</div>
+   <div class="cp-facts"><div><span>Project</span>Generative image campaign</div><div><span>Collection</span>Cocktail rings</div><div><span>Signature pours</span>5 rings</div><div><span>Format</span>Social posts and teasers</div></div>
+   <div class="bb-idea"><p class="bb-quote">Every cocktail has a signature flavour and personality. <em>We brought both to jewellery.</em></p>
+   <div class="bb-cols"><p>Big Bling turns the cocktail hour into a jewellery story. Each ring takes its name and mood from a classic drink: the Manhattan, the Gimlet, the Cosmopolitan, the Clover Club and the Limoncello.</p><p>Every frame is set among the props of the evening: crystal glassware, champagne, playing cards, a piano and soft fairy-light bokeh. The ring is always the star of the party.</p></div></div>
+   <div class="cp-row"><h2 class="cp-h">The hero frames</h2>${nav(0)}</div><div class="hs bb-wide" tabindex="0">${wides}</div>
+   <h2 class="cp-h">From a whisper to the spotlight</h2><div class="bb-flow">${flow}</div>
+   <div class="cp-row"><h2 class="cp-h">Five rings, five signature pours</h2>${nav(1)}</div><div class="hs bb-rings" tabindex="0">${rings}</div>
+   <div class="cp-row"><h2 class="cp-h">Teasers and pairings</h2>${nav(2)}</div><div class="hs bb-more" tabindex="0">${more}</div>
+   <h2 class="cp-h">Colour story</h2><div class="cp-pal">${[['#F3ECE2','Ivory'],['#D4B483','Champagne'],['#C99A9C','Blush'],['#FFFFFF','White']].map(([c,n])=>`<div style="background:${c}"><span>${n} ${c}</span></div>`).join('')}</div>`+nxt;
+   cs.querySelectorAll('figure[data-g]').forEach(f=>f.addEventListener('click',()=>openLb(all,+f.dataset.g)));
+   const rows=cs.querySelectorAll('.hs');cs.querySelectorAll('.cp-nav button').forEach(b=>b.onclick=()=>{const r=rows[+b.dataset.s];r.scrollBy({left:(+b.dataset.d)*(r.querySelector('figure').offsetWidth+20),behavior:'smooth'})});
+  } else {
+  const C=CAMP[id];
+  if(C){const n=C.caps.length,num=k=>String(k+1).padStart(2,'0');
+   cs.innerHTML=top+`<div class="cp-hero"><div><h1 class="case-title">${esc(p.t)}</h1><p class="cp-line">${esc(C.line)}</p><p class="cp-tags">${esc(C.tags)}</p></div>
+    <figure class="cp-feature" data-i="0"><img src="img/${id}/1.webp" alt="${esc(C.caps[0])}"><figcaption><b>01</b> ${esc(C.caps[0])}</figcaption></figure></div>
+    <div class="cp-facts"><div><span>Client</span>Ethera</div><div><span>Discipline</span>Performance ad design</div><div><span>Deliverables</span>${n} static creatives</div><div><span>Format</span>1:1 square</div></div>
+    <div class="case-intro">${(LONG[id]||p.d).split('\n\n').map(x=>`<p>${esc(x)}</p>`).join('')}</div>
+    <div class="cp-row"><h2 class="cp-h">The creatives</h2><div class="cp-nav"><button class="cp-prev" aria-label="Previous">←</button><button class="cp-next" aria-label="Next">→</button></div></div>
+    <div class="cp-grid" tabindex="0" aria-label="Creatives, swipe sideways">${C.caps.slice(1).map((c,k)=>`<figure data-i="${k+1}"><img src="img/${id}/${k+2}.webp" alt="${esc(c)}" loading="lazy"><figcaption><b>${num(k+1)}</b> ${esc(c)}</figcaption></figure>`).join('')}</div>
+    <h2 class="cp-h">Colour story</h2>
+    <div class="cp-pal">${C.pal.map(x=>`<div style="background:${x}"><span>${x.toUpperCase()}</span></div>`).join('')}</div>`+nxt;
+   const items=C.caps.map((c,k)=>({src:`img/${id}/${k+1}.webp`,cap:c}));cs.querySelectorAll('figure').forEach(f=>f.addEventListener('click',()=>openLb(items,+f.dataset.i)));
+   const g=cs.querySelector('.cp-grid'),stepW=()=>g.querySelector('figure').offsetWidth+20;
+   cs.querySelector('.cp-prev').onclick=()=>g.scrollBy({left:-stepW(),behavior:'smooth'});
+   cs.querySelector('.cp-next').onclick=()=>g.scrollBy({left:stepW(),behavior:'smooth'});
+   g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')g.scrollBy({left:stepW(),behavior:'smooth'});if(e.key==='ArrowLeft')g.scrollBy({left:-stepW(),behavior:'smooth'})});
+  } else {
+  cs.innerHTML=top+`<div class="case-head"><h1 class="case-title">${esc(p.t)}</h1>
+  <div class="case-intro">${(LONG[id]||p.d).split('\n\n').map(x=>`<p>${esc(x)}</p>`).join('')}</div></div>
+  <div class="case-media">${(MEDIA[id]||[]).map(m=>media(id,m)).join('')}</div>`+nxt;}
+  }
+  home.hidden=true;cs.hidden=false;scrollTo(0,0)}
+const lb=document.createElement('div');lb.className='lb';lb.hidden=true;lb.innerHTML='<button class="lb-x" aria-label="Close">×</button><button class="lb-p" aria-label="Previous">←</button><figure><img alt=""><figcaption></figcaption></figure><button class="lb-n" aria-label="Next">→</button>';document.body.appendChild(lb);
+let lbs=null;function openLb(items,i){lbs={items,i};drawLb();lb.hidden=false;document.body.style.overflow='hidden'}
+function drawLb(){const {items,i}=lbs;lb.querySelector('img').src=items[i].src;lb.querySelector('figcaption').innerHTML=`<b>${String(i+1).padStart(2,'0')}</b> ${esc(items[i].cap)}`}
+function stepLb(d){if(!lbs)return;const n=lbs.items.length;lbs.i=(lbs.i+d+n)%n;drawLb()}
+function closeLb(){lb.hidden=true;lbs=null;document.body.style.overflow=''}
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.closest('.lb-x'))closeLb();else if(e.target.closest('.lb-p'))stepLb(-1);else if(e.target.closest('.lb-n'))stepLb(1)});
+addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')stepLb(-1);if(e.key==='ArrowRight')stepLb(1)});
+let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)stepLb(d<0?1:-1)});
+addEventListener('hashchange',()=>{if(!lb.hidden)closeLb()});
+const prog=document.createElement('div');prog.id='prog';document.body.appendChild(prog);
+addEventListener('scroll',()=>{if(cs.hidden){prog.style.transform='scaleX(0)';return}const m=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${m>0?scrollY/m:0})`},{passive:true});
+const go=()=>{if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(route);else route()};
+addEventListener('hashchange',go);route();
+
+const VIDS=[["Design First: Audio + Visual", "Product film"], ["Design First: Audio", "Sound-led edit"], ["Engagement Rings: Design First", "Product film"], ["Engagement Ring Close-up", "4K product film"], ["Jewellery Hack: Ring as Pendant", "Reverse hack reel"], ["Golden Butter", "Food x jewellery reel"], ["Solitaire Rings Unboxing", "Match-cut lifestyle"], ["Bracelet Story", "Product reel"], ["Jewellery Organiser Unboxing", "Music + ASMR"], ["Multi-Ring Unboxing", "Unboxing reel"], ["What's in My Bag: 9KT", "Lifestyle reel"], ["Wine & Ring", "SFX-led reel"]];
+const VGROUPS=[[0,1,2,3,7],[4,5,6,8,9,10,11]];
+const vrows=[...document.querySelectorAll('.vrow')];
+const hoverOK=matchMedia('(hover:hover)').matches;
+vrows.forEach((row,r)=>{row.innerHTML=VGROUPS[r].map(i=>{const v=VIDS[i],n=String(i+1).padStart(2,'0');return `<button class="vcard" data-i="${i}" aria-label="Play ${esc(v[0])}"><div class="vthumb"><img src="video/v${n}.webp" alt="" loading="lazy"><video src="video/v${n}.mp4" muted loop playsinline preload="none"></video><span class="vnum">${n}</span><span class="vplay">▶</span></div><h3>${esc(v[0])}</h3><span class="vk">${esc(v[1])}</span></button>`}).join('');
+ row.querySelectorAll('.vcard').forEach(c=>{const v=c.querySelector('video');
+  if(hoverOK){c.addEventListener('mouseenter',()=>{v.play().then(()=>c.classList.add('playing')).catch(()=>{})});c.addEventListener('mouseleave',()=>{v.pause();c.classList.remove('playing')})}
+  c.addEventListener('click',()=>openV(+c.dataset.i))})});
+document.querySelectorAll('.v-prev,.v-next').forEach(b=>b.onclick=()=>{const row=vrows[+b.dataset.r],st=row.querySelector('.vcard').offsetWidth+18;row.scrollBy({left:(b.classList.contains('v-next')?2:-2)*st,behavior:'smooth'})});
+const vlb=document.createElement('div');vlb.className='lb vlb';vlb.hidden=true;vlb.innerHTML='<button class="lb-x" aria-label="Close">×</button><button class="lb-p" aria-label="Previous">←</button><div class="vbox"><video controls playsinline></video></div><button class="lb-n" aria-label="Next">→</button>';document.body.appendChild(vlb);
+const vv=vlb.querySelector('video');let vi=0;
+function openV(i){vi=(i+VIDS.length)%VIDS.length;vv.src=`video/v${String(vi+1).padStart(2,'0')}.mp4`;vlb.hidden=false;document.body.style.overflow='hidden';vv.play().catch(()=>{})}
+function closeV(){vv.pause();vv.removeAttribute('src');vv.load();vlb.hidden=true;document.body.style.overflow=''}
+vlb.addEventListener('click',e=>{if(e.target===vlb||e.target.closest('.lb-x'))closeV();else if(e.target.closest('.lb-p'))openV(vi-1);else if(e.target.closest('.lb-n'))openV(vi+1)});
+addEventListener('keydown',e=>{if(vlb.hidden)return;if(e.key==='Escape')closeV();if(e.key==='ArrowLeft')openV(vi-1);if(e.key==='ArrowRight')openV(vi+1)});
+
+</script>
+</body>
+</html>
